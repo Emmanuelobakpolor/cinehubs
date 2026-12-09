@@ -146,9 +146,9 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
@@ -223,8 +223,8 @@ class _OtpScreenState extends State<OtpScreen> {
                       fillColor: AppColors.inputBg,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide:
-                            BorderSide(color: Colors.grey.shade300, width: 1),
+                        borderSide: const BorderSide(
+                            color: AppColors.divider, width: 1),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -233,8 +233,8 @@ class _OtpScreenState extends State<OtpScreen> {
                       ),
                       disabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide:
-                            BorderSide(color: Colors.grey.shade200, width: 1),
+                        borderSide: const BorderSide(
+                            color: AppColors.divider, width: 1),
                       ),
                     ),
                   ),

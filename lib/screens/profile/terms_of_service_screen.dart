@@ -62,7 +62,7 @@ class TermsOfServiceScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text(
-                'By using Cinehubs, you agree to these terms. Please read them carefully.',
+                'By using FaithDuke Movies, you agree to these terms. Please read them carefully.',
                 style: TextStyle(
                   color: theme.textSecondary,
                   fontSize: 14,
@@ -78,7 +78,7 @@ class TermsOfServiceScreen extends StatelessWidget {
             _TermsSection(
               title: '1. Service Overview',
               content:
-                  'Cinehubs provides streaming entertainment services including movies and TV shows. Content availability varies by region and subscription plan.',
+                  'FaithDuke Movies provides streaming entertainment services including movies and TV shows. Content availability varies by region and subscription plan.',
               theme: theme,
             ),
 
@@ -120,7 +120,7 @@ class TermsOfServiceScreen extends StatelessWidget {
             _TermsSection(
               title: '6. Disclaimer',
               content:
-                  'Cinehubs is provided "as is" without warranties of any kind. We do not guarantee uninterrupted service or error-free content.',
+                  'FaithDuke Movies is provided "as is" without warranties of any kind. We do not guarantee uninterrupted service or error-free content.',
               theme: theme,
             ),
 

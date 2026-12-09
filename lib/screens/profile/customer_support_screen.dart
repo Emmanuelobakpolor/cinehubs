@@ -13,7 +13,7 @@ class CustomerSupportScreen extends StatelessWidget {
       scheme: 'mailto',
       path: supportEmail,
       queryParameters: {
-        'subject': 'Support Request - Cinehubs',
+        'subject': 'Support Request - FaithDuke Movies',
       },
     );
 
@@ -202,7 +202,7 @@ class CustomerSupportScreen extends StatelessWidget {
                 onPressed: () => _launchEmail(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  foregroundColor: Colors.black,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
@@ -213,7 +213,7 @@ class CustomerSupportScreen extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.email_rounded,
-                      color: Colors.white,
+                      color: Colors.black,
                       size: 20,
                     ),
                     const SizedBox(width: 10),

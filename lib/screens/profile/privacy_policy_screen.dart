@@ -57,7 +57,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             _PolicySection(
               title: 'Introduction',
               content:
-                  'Cinehubs respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our movie streaming service.',
+                  'FaithDuke Movies respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our movie streaming service.',
               theme: theme,
             ),
 

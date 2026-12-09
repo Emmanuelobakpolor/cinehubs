@@ -25,7 +25,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   void _showBasicInfo() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -87,7 +87,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  foregroundColor: Colors.black,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -107,7 +107,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   void _showPremiumConfirmation() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -173,7 +173,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   shape: BoxShape.circle,
                 ),
                 child:
-                    const Icon(Icons.check, color: Colors.white, size: 36),
+                    const Icon(Icons.check, color: Colors.black, size: 36),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -199,7 +199,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   onPressed: _goHome,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Colors.black,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -222,9 +222,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     return Stack(
       children: [
         Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.background,
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.background,
             elevation: 0,
             leading: IconButton(
               icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
@@ -234,7 +234,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               'Subscription',
               style: TextStyle(
                 color: AppColors.textDark,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w800,
                 fontSize: 20,
               ),
             ),
@@ -260,16 +260,18 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 const Text(
                   'Choose your seat',
                   style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w900,
                     color: AppColors.textDark,
+                    letterSpacing: -0.6,
+                    height: 1.1,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 8),
                 const Text(
                   'Subscribe & cancel anytime when necessary',
                   style:
-                      TextStyle(fontSize: 13, color: AppColors.textGrey),
+                      TextStyle(fontSize: 14, color: AppColors.textGrey),
                 ),
                 const SizedBox(height: 24),
 
@@ -461,7 +463,7 @@ class _PremiumConfirmSheet extends StatelessWidget {
               onPressed: onConfirm,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: Colors.black,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -506,8 +508,10 @@ class _PlanCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade200),
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.cardDark,
+        border: Border.all(
+            color: AppColors.primary.withValues(alpha: 0.25), width: 1.2),
+        borderRadius: BorderRadius.circular(18),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -523,7 +527,7 @@ class _PlanCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(Icons.diamond_outlined,
-                    color: Colors.white, size: 28),
+                    color: Colors.black, size: 28),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -589,7 +593,7 @@ class _PlanCard extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.check,
-                        color: Colors.white, size: 14),
+                        color: Colors.black, size: 14),
                   ),
                   const SizedBox(width: 10),
                   Text(
@@ -610,15 +614,15 @@ class _PlanCard extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: onSubscribe,
               icon: const Icon(Icons.diamond_outlined,
-                  size: 18, color: Colors.white),
+                  size: 18, color: Colors.black),
               label: Text(
                 buttonLabel,
                 style: const TextStyle(
-                    fontSize: 15, fontWeight: FontWeight.w600),
+                    fontSize: 15, fontWeight: FontWeight.w800),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: Colors.black,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),

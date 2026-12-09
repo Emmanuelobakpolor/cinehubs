@@ -61,7 +61,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
         context,
         title: 'Sign up to watch',
         message:
-            'Create a free account to watch and download ${widget.movie.title} and the rest of Cinehubs.',
+            'Create a free account to watch and download ${widget.movie.title} and the rest of FaithDuke.',
       );
 
   String get _effectiveTrailerUrl {
@@ -254,7 +254,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -384,7 +384,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -472,7 +472,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Colors.black,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -840,7 +840,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                                   height: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: Colors.white,
+                                    color: Colors.black,
                                   ),
                                 )
                               : Icon(
@@ -853,13 +853,13 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                             _accessLoading ? 'Checking...' : 'Play',
                             style: const TextStyle(
                                 fontSize: 15,
-                                fontWeight: FontWeight.w600),
+                                fontWeight: FontWeight.w800),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
-                            foregroundColor: Colors.white,
+                            foregroundColor: Colors.black,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             elevation: 0,
                           ),
@@ -889,7 +889,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                                   height: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: Colors.white,
+                                    color: AppColors.primary,
                                   ),
                                 )
                               : _downloadProgress != null
@@ -919,10 +919,13 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                                 fontWeight: FontWeight.w600),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.darkBg,
-                            foregroundColor: Colors.white,
+                            backgroundColor: theme.card,
+                            foregroundColor: AppColors.primary,
+                            side: BorderSide(
+                                color: AppColors.primary.withValues(alpha: 0.4),
+                                width: 1.3),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             elevation: 0,
                           ),
@@ -954,10 +957,14 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600)),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.darkBg,
-                              foregroundColor: Colors.white,
+                              backgroundColor: theme.card,
+                              foregroundColor: AppColors.primary,
+                              side: BorderSide(
+                                  color:
+                                      AppColors.primary.withValues(alpha: 0.4),
+                                  width: 1.3),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                               elevation: 0,
                             ),
@@ -1545,7 +1552,7 @@ class _RatingSheetState extends State<_RatingSheet> {
                   widget.onSubmit(_rating, _reviewController.text),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
+                foregroundColor: Colors.black,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -1683,7 +1690,7 @@ class _PaywallSheetState extends State<_PaywallSheet> {
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.diamond_outlined,
-                        color: Colors.white, size: 22),
+                        color: Colors.black, size: 22),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -1737,8 +1744,8 @@ class _PaywallSheetState extends State<_PaywallSheet> {
             child: ElevatedButton(
               onPressed: _paying ? null : _handlePayPerMovie,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.darkBg,
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.black,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -1749,12 +1756,12 @@ class _PaywallSheetState extends State<_PaywallSheet> {
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                          strokeWidth: 2, color: Colors.black),
                     )
                   : Text(
                       'Pay ₦${widget.amount} for this movie',
                       style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w600),
+                          fontSize: 15, fontWeight: FontWeight.w800),
                     ),
             ),
           ),

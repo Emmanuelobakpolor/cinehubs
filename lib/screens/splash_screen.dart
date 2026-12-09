@@ -216,65 +216,67 @@ class _SplashScreenState extends State<SplashScreen>
                     position: _textSlide,
                     child: Column(
                       children: [
-                        // CINEHUB wordmark
+                        // FAITHDUKE wordmark — editorial two-line treatment
                         ShaderMask(
                           shaderCallback: (bounds) => const LinearGradient(
                             colors: [
-                              Color(0xFFD4AF37),
-                              Color(0xFFBFA726),
-                              Color(0xFFE8C84A),
+                              Color(0xFFFFC46B),
+                              Color(0xFFFF9E2C),
+                              Color(0xFFE07E12),
                             ],
                           ).createShader(bounds),
                           child: const Text(
-                            'CINEHUBS',
+                            'FAITHDUKE',
                             style: TextStyle(
-                              fontSize: 38,
+                              fontSize: 40,
                               fontWeight: FontWeight.w900,
                               color: Colors.white,
-                              letterSpacing: 10,
+                              letterSpacing: 6,
+                              height: 1.0,
                             ),
                           ),
                         ),
 
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 6),
 
-                        // Divider with gold accent
+                        // "MOVIES" sub-wordmark with flanking rules
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Container(
-                              width: 40,
+                              width: 34,
                               height: 1,
                               color: AppColors.primary.withValues(alpha: 0.5),
                             ),
-                            const SizedBox(width: 10),
-                            Container(
-                              width: 6,
-                              height: 6,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary,
-                                shape: BoxShape.circle,
+                            const SizedBox(width: 12),
+                            const Text(
+                              'MOVIES',
+                              style: TextStyle(
+                                fontSize: 15,
+                                color: Color(0xFFF5EEE2),
+                                letterSpacing: 9,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 12),
                             Container(
-                              width: 40,
+                              width: 34,
                               height: 1,
                               color: AppColors.primary.withValues(alpha: 0.5),
                             ),
                           ],
                         ),
 
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 16),
 
                         // Tagline
                         Text(
                           'Nollywood & Beyond, On Demand',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: 12,
                             color: AppColors.textGrey,
-                            letterSpacing: 2.0,
-                            fontWeight: FontWeight.w300,
+                            letterSpacing: 2.2,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
                       ],

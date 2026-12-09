@@ -91,7 +91,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
     final genreLabels = ['All', ..._categories.map((c) => c['name'].toString())];
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -100,13 +100,28 @@ class _BrowseScreenState extends State<BrowseScreen> {
             children: [
               const SizedBox(height: 16),
               if (!_isSearching) ...[
-                const Text(
-                  'Browse',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textDark,
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 4,
+                      height: 26,
+                      margin: const EdgeInsets.only(right: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    const Text(
+                      'Browse',
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textDark,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 4),
                 const Text(
@@ -127,14 +142,13 @@ class _BrowseScreenState extends State<BrowseScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 12),
                         decoration: BoxDecoration(
-                          color: _isSearching
-                              ? Colors.white
-                              : AppColors.inputBg,
-                          borderRadius: BorderRadius.circular(10),
+                          color: AppColors.inputBg,
+                          borderRadius: BorderRadius.circular(12),
                           border: _isSearching
                               ? Border.all(
                                   color: AppColors.primary, width: 1.5)
-                              : null,
+                              : Border.all(
+                                  color: AppColors.divider, width: 1),
                         ),
                         child: Row(
                           children: [
@@ -147,6 +161,10 @@ class _BrowseScreenState extends State<BrowseScreen> {
                                       controller: _searchController,
                                       autofocus: true,
                                       onChanged: (_) => setState(() {}),
+                                      style: const TextStyle(
+                                          color: AppColors.textDark,
+                                          fontSize: 14),
+                                      cursorColor: AppColors.primary,
                                       decoration: const InputDecoration(
                                         hintText:
                                             'Search titles, directors, casts....',
@@ -310,19 +328,21 @@ class _BrowseScreenState extends State<BrowseScreen> {
                           decoration: BoxDecoration(
                             color: selected
                                 ? AppColors.primary
-                                : Colors.transparent,
+                                : AppColors.surface,
                             borderRadius: BorderRadius.circular(20),
                             border: selected
                                 ? null
-                                : Border.all(color: Colors.grey.shade300),
+                                : Border.all(color: AppColors.divider),
                           ),
                           child: Text(
                             genreLabels[i],
                             style: TextStyle(
                               color: selected
-                                  ? Colors.white
+                                  ? Colors.black
                                   : AppColors.textDark,
-                              fontWeight: FontWeight.w500,
+                              fontWeight: selected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
                               fontSize: 13,
                             ),
                           ),

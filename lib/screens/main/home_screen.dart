@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import '../../app_assets.dart';
 import '../../app_colors.dart';
 import '../../app_theme.dart';
 import '../../models/api_movie.dart';
@@ -168,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!await requireAccount(
       context,
       title: 'Stay in the loop',
-      message: 'Sign up to get notified about new releases on Cinehubs.',
+      message: 'Sign up to get notified about new releases on FaithDuke.',
     )) {
       return;
     }
@@ -679,29 +678,44 @@ class _CategorySection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: theme.textPrimary,
-                letterSpacing: 0.5,
+            // Amber accent bar — editorial section marker.
+            Container(
+              width: 4,
+              height: 22,
+              margin: const EdgeInsets.only(right: 10),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(4),
               ),
             ),
-            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: theme.textPrimary,
+                  letterSpacing: -0.2,
+                ),
+              ),
+            ),
             Icon(
-              Icons.chevron_right_rounded,
+              Icons.arrow_forward_rounded,
               color: AppColors.primary,
-              size: 20,
+              size: 18,
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         SizedBox(
-          height: 210,
+          height: 248,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
             itemCount: movies.length,
             itemBuilder: (context, i) {
               final movie = movies[i];
@@ -713,22 +727,29 @@ class _CategorySection extends StatelessWidget {
                   ),
                 ),
                 child: Container(
-                  width: 130,
-                  margin: const EdgeInsets.only(right: 14),
+                  width: 148,
+                  margin: const EdgeInsets.only(right: 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Stack(
                         children: [
                           Container(
-                            height: 160,
+                            height: 188,
                             width: double.infinity,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(16),
                               color: theme.iconBg,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.30),
+                                  blurRadius: 14,
+                                  offset: const Offset(0, 8),
+                                ),
+                              ],
                             ),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(16),
                               child: movie.thumbnailUrl.isNotEmpty
                                   ? Image.network(
                                       movie.thumbnailUrl,
@@ -739,44 +760,51 @@ class _CategorySection extends StatelessWidget {
                                   : Container(color: theme.iconBg),
                             ),
                           ),
-                          // Play icon overlay on hover (always visible, subtle)
+                          // Amber play badge, bottom-right.
                           Positioned(
                             bottom: 8,
                             right: 8,
                             child: Container(
-                              padding: const EdgeInsets.all(5),
+                              padding: const EdgeInsets.all(6),
                               decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.55),
+                                color: AppColors.primary,
                                 shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.4),
+                                    blurRadius: 6,
+                                  ),
+                                ],
                               ),
                               child: const Icon(
                                 Icons.play_arrow_rounded,
-                                color: Colors.white,
-                                size: 14,
+                                color: Colors.black,
+                                size: 16,
                               ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 10),
                       Text(
                         movie.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
                           color: theme.textPrimary,
+                          letterSpacing: -0.1,
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 3),
                       Text(
                         [
                           if (movie.releaseYear.isNotEmpty) movie.releaseYear,
                           if (movie.runtime.isNotEmpty) movie.runtime,
                         ].join('  •  '),
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 11.5,
                           color: theme.textSecondary,
                         ),
                       ),
@@ -837,10 +865,10 @@ class _FeaturedHero extends StatelessWidget {
               featured!.thumbnailUrl,
               fit: BoxFit.cover,
               errorBuilder: (ctx, err, st) =>
-                  Container(color: const Color(0xFF2D1B4E)),
+                  Container(color: const Color(0xFF2A2117)),
             )
           else
-            Container(color: const Color(0xFF2D1B4E)),
+            Container(color: const Color(0xFF2A2117)),
 
           // 2. Top gradient
           Container(
@@ -881,7 +909,27 @@ class _FeaturedHero extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Image.asset(AppAssets.logo, height: 67),
+                // FaithDuke text wordmark
+                RichText(
+                  text: TextSpan(
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -0.5,
+                      shadows: [Shadow(color: Colors.black54, blurRadius: 6)],
+                    ),
+                    children: [
+                      TextSpan(
+                        text: 'Faith',
+                        style: TextStyle(color: theme.heroIcon),
+                      ),
+                      const TextSpan(
+                        text: 'Duke',
+                        style: TextStyle(color: AppColors.primary),
+                      ),
+                    ],
+                  ),
+                ),
                 const Spacer(),
                 // Notification bell with unread badge
                 GestureDetector(
@@ -991,13 +1039,33 @@ class _FeaturedHero extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Small "Featured" eyebrow above the title.
+                Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: const Text(
+                    'FEATURED',
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 2,
+                    ),
+                  ),
+                ),
                 Text(
                   featured?.title ?? '',
                   style: const TextStyle(
-                    fontSize: 44,
+                    fontSize: 46,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
-                    letterSpacing: 0.5,
+                    letterSpacing: -1.0,
+                    height: 1.02,
                     shadows: [Shadow(color: Colors.black54, blurRadius: 8)],
                   ),
                 ),
@@ -1022,25 +1090,25 @@ class _FeaturedHero extends StatelessWidget {
                       child: ElevatedButton(
                         onPressed: onTap,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.black,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          padding: const EdgeInsets.symmetric(vertical: 15),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           elevation: 0,
                         ),
                         child: const Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.play_arrow,
-                                size: 22, color: Colors.black),
+                            Icon(Icons.play_arrow_rounded,
+                                size: 24, color: Colors.black),
                             SizedBox(width: 6),
                             Text(
                               'Play Movie',
                               style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w800,
                                 color: Colors.black,
                               ),
                             ),
@@ -1053,24 +1121,25 @@ class _FeaturedHero extends StatelessWidget {
                       child: OutlinedButton(
                         onPressed: onTap,
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(
-                              color: Colors.white, width: 1.2),
-                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          side: BorderSide(
+                              color: Colors.white.withValues(alpha: 0.6),
+                              width: 1.3),
+                          padding: const EdgeInsets.symmetric(vertical: 15),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: const Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.info_outline,
+                            Icon(Icons.info_outline_rounded,
                                 size: 20, color: Colors.white),
                             SizedBox(width: 6),
                             Text(
                               'More info',
                               style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w600,
                                 color: Colors.white,
                               ),
                             ),

@@ -204,7 +204,7 @@ _SettingsItem(
 
             Center(
               child: Text(
-                'Cinehubs v1.0.1 • 2026',
+                'FaithDuke Movies v1.0.1 • 2026',
                 style: TextStyle(
                   color: theme.textSecondary.withAlpha(180),
                   fontSize: 12,

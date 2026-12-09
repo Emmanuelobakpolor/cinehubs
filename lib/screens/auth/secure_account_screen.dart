@@ -8,7 +8,7 @@ class SecureAccountScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(28),
@@ -44,7 +44,7 @@ class SecureAccountScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Your email has been verified and your account is ready. Welcome to Cinehubs!',
+                'Your email has been verified and your account is ready. Welcome to FaithDuke Movies!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
@@ -66,7 +66,7 @@ class SecureAccountScreen extends StatelessWidget {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Colors.black,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),

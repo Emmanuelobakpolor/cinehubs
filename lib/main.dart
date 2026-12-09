@@ -8,7 +8,7 @@ import 'app_colors.dart';
 import 'screens/splash_screen.dart';
 import 'services/fcm_service.dart';
 
-final themeNotifier = ValueNotifier<ThemeMode>(ThemeMode.light);
+final themeNotifier = ValueNotifier<ThemeMode>(ThemeMode.dark);
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -62,22 +62,26 @@ class CinehubsApp extends StatelessWidget {
       valueListenable: themeNotifier,
       builder: (_, mode, _) {
         return MaterialApp(
-          title: 'Cinehubs',
+          title: 'FaithDuke Movies',
           debugShowCheckedModeBanner: false,
           themeMode: mode,
           theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-            scaffoldBackgroundColor: AppColors.background,
-            cardColor: Colors.grey.shade50,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: AppColors.primary,
+              surface: const Color(0xFFFBF7EF),
+            ),
+            scaffoldBackgroundColor: const Color(0xFFFBF7EF),
+            cardColor: const Color(0xFFF2EBDD),
             fontFamily: 'Roboto',
             appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.background,
+              backgroundColor: Color(0xFFFBF7EF),
               elevation: 0,
-              iconTheme: IconThemeData(color: AppColors.textDark),
+              iconTheme: IconThemeData(color: Color(0xFF221C14)),
               titleTextStyle: TextStyle(
-                color: AppColors.textDark,
+                color: Color(0xFF221C14),
                 fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.3,
               ),
             ),
             useMaterial3: true,
@@ -86,18 +90,20 @@ class CinehubsApp extends StatelessWidget {
             colorScheme: ColorScheme.fromSeed(
               seedColor: AppColors.primary,
               brightness: Brightness.dark,
+              surface: const Color(0xFF16130F),
             ),
-            scaffoldBackgroundColor: const Color(0xFF121212),
-            cardColor: const Color(0xFF2A2A2A),
+            scaffoldBackgroundColor: const Color(0xFF16130F),
+            cardColor: const Color(0xFF221E18),
             fontFamily: 'Roboto',
             appBarTheme: const AppBarTheme(
-              backgroundColor: Color(0xFF121212),
+              backgroundColor: Color(0xFF16130F),
               elevation: 0,
               iconTheme: IconThemeData(color: Colors.white),
               titleTextStyle: TextStyle(
                 color: Colors.white,
                 fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.3,
               ),
             ),
             useMaterial3: true,

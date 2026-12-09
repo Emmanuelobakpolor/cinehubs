@@ -15,7 +15,7 @@ Future<bool> requireAccount(
   BuildContext context, {
   String title = 'Create a free account',
   String message =
-      'Sign up or sign in to watch, download and save movies on Cinehubs.',
+      'Sign up or sign in to watch, download and save movies on FaithDuke.',
 }) async {
   if (StorageService.loggedIn.value) return true;
   await showModalBottomSheet<void>(
@@ -246,7 +246,7 @@ class _AccountButtons extends StatelessWidget {
             onPressed: onSignUp,
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
+              foregroundColor: Colors.black,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),

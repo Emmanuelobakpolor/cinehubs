@@ -84,7 +84,7 @@ class _PaymentCompletionScreenState extends State<PaymentCompletionScreen> {
                   color: AppColors.primary,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check, color: Colors.white, size: 36),
+                child: const Icon(Icons.check, color: Colors.black, size: 36),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -115,7 +115,7 @@ class _PaymentCompletionScreenState extends State<PaymentCompletionScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: Colors.black,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -227,9 +227,9 @@ class _PaymentCompletionScreenState extends State<PaymentCompletionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.close, color: AppColors.textDark),

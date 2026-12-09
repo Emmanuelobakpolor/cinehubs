@@ -55,7 +55,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
             GuestPlaceholder(
               icon: Icons.person_rounded,
-              title: 'Your Cinehubs account',
+              title: 'Your FaithDuke account',
               message:
                   'Sign up or sign in to manage your profile and subscription.',
               showLegalLinks: true,
@@ -97,20 +97,28 @@ class _MainScreenState extends State<MainScreen> {
       ),
 
       bottomNavigationBar: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 18),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(22),
           child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+            filter: ImageFilter.blur(sigmaX: 26, sigmaY: 26),
             child: Container(
-              height: 70,
+              height: 68,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
               decoration: BoxDecoration(
-                color: AppColors.darkBg.withAlpha(160),
-                borderRadius: BorderRadius.circular(28),
+                color: AppColors.darkBg.withAlpha(210),
+                borderRadius: BorderRadius.circular(22),
                 border: Border.all(
-                  color: Colors.white.withAlpha(18),
+                  color: AppColors.primary.withValues(alpha: 0.18),
                   width: 1,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    blurRadius: 24,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -125,47 +133,61 @@ class _MainScreenState extends State<MainScreen> {
                         if (index == 1) _savedKey.currentState?.refresh();
                       },
                       behavior: HitTestBehavior.opaque,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 280),
-                        curve: Curves.easeInOut,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: isSelected ? 14 : 8,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? AppColors.primary.withAlpha(28)
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 200),
-                              child: Icon(
-                                _navItems[index]["icon"],
-                                key: ValueKey(isSelected),
-                                color: isSelected
-                                    ? AppColors.primary
-                                    : Colors.white38,
-                                size: 24,
-                              ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // Top accent bar for the active tab.
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 260),
+                            curve: Curves.easeOut,
+                            height: 3,
+                            width: isSelected ? 22 : 0,
+                            margin: const EdgeInsets.only(bottom: 7),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary,
+                              borderRadius: BorderRadius.circular(3),
                             ),
-                            if (isSelected) ...[
-                              const SizedBox(width: 7),
-                              Text(
-                                _navItems[index]["label"],
-                                style: TextStyle(
-                                  color: AppColors.primary,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 13,
-                                  letterSpacing: 0.2,
+                          ),
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 280),
+                            curve: Curves.easeInOut,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isSelected ? 13 : 9,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  _navItems[index]["icon"],
+                                  color: isSelected
+                                      ? Colors.black
+                                      : Colors.white38,
+                                  size: 22,
                                 ),
-                              ),
-                            ],
-                          ],
-                        ),
+                                if (isSelected) ...[
+                                  const SizedBox(width: 7),
+                                  Text(
+                                    _navItems[index]["label"],
+                                    style: const TextStyle(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12.5,
+                                      letterSpacing: 0.2,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     );
                   },

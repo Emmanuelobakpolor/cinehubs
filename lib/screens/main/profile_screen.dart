@@ -292,16 +292,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       children: [
                                         Icon(
                                           Icons.edit,
-                                          color: Colors.white,
+                                          color: Colors.black,
                                           size: compact ? 14 : 16,
                                         ),
                                         SizedBox(width: compact ? 4 : 6),
                                         Text(
                                           'Edit',
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: Colors.black,
                                             fontSize: compact ? 12 : 13,
-                                            fontWeight: FontWeight.w600,
+                                            fontWeight: FontWeight.w700,
                                           ),
                                         ),
                                       ],
@@ -346,7 +346,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       _profile!.isEmailVerified
                                           ? Icons.verified
                                           : Icons.warning_amber_rounded,
-                                      color: Colors.white,
+                                      color: _profile!.isEmailVerified
+                                          ? Colors.black
+                                          : Colors.white,
                                       size: 12,
                                     ),
                                     const SizedBox(width: 4),
@@ -354,10 +356,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       _profile!.isEmailVerified
                                           ? 'Verified'
                                           : 'Unverified',
-                                      style: const TextStyle(
-                                        color: Colors.white,
+                                      style: TextStyle(
+                                        color: _profile!.isEmailVerified
+                                            ? Colors.black
+                                            : Colors.white,
                                         fontSize: 11,
-                                        fontWeight: FontWeight.w600,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                   ],
@@ -401,7 +405,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          "Your email isn't verified yet. Verify now to keep using Cinehubs.",
+                          "Your email isn't verified yet. Verify now to keep using FaithDuke.",
                           style: TextStyle(fontSize: 13),
                         ),
                       ),
