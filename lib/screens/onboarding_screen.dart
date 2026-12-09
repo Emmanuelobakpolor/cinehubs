@@ -95,7 +95,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
 
-          // ── Cinematic charcoal gradient over the poster ──────────────────
+          // ── Cinematic purple gradient over the poster ───────────────────
           Positioned.fill(
             child: IgnorePointer(
               child: DecoratedBox(
@@ -116,27 +116,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
 
-          // ── Brand wordmark, top-left ─────────────────────────────────────
+          // ── Brand logo, top-left ─────────────────────────────────────────
           Positioned(
-            top: MediaQuery.of(context).padding.top + 16,
-            left: 24,
-            child: RichText(
-              text: const TextSpan(
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.5,
-                ),
-                children: [
-                  TextSpan(
-                    text: 'Faith',
-                    style: TextStyle(color: Color(0xFFF5EEE2)),
-                  ),
-                  TextSpan(
-                    text: 'Duke',
-                    style: TextStyle(color: AppColors.primary),
+            top: MediaQuery.of(context).padding.top + 14,
+            left: 20,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.35),
+                    blurRadius: 16,
                   ),
                 ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  AppAssets.faithdukeLogo,
+                  width: 56,
+                  height: 56,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),
@@ -177,7 +178,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     style: const TextStyle(
                       fontSize: 34,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFFF5EEE2),
+                      color: Color(0xFFF3EEFB),
                       height: 1.08,
                       letterSpacing: -0.8,
                     ),
@@ -187,7 +188,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     _pages[_currentPage].subtitle,
                     style: const TextStyle(
                       fontSize: 14.5,
-                      color: Color(0xFFBFB4A2),
+                      color: Color(0xFFC6BBE0),
                       height: 1.5,
                     ),
                   ),
@@ -203,7 +204,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
-                        foregroundColor: Colors.black,
+                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
@@ -227,7 +228,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             builder: (_) => const SignInScreen()),
                       ),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFFF5EEE2),
+                        foregroundColor: const Color(0xFFF3EEFB),
                         side: BorderSide(
                             color: Colors.white.withValues(alpha: 0.4),
                             width: 1.4),
@@ -254,7 +255,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFFA69C8C),
+                          color: Color(0xFFA79BC4),
                         ),
                       ),
                     ),

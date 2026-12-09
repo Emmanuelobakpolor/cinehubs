@@ -338,7 +338,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
                             genreLabels[i],
                             style: TextStyle(
                               color: selected
-                                  ? Colors.black
+                                  ? Colors.white
                                   : AppColors.textDark,
                               fontWeight: selected
                                   ? FontWeight.w700

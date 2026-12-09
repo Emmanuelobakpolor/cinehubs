@@ -187,7 +187,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                     onPressed: _isLoading ? null : _updatePassword,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.black,
+                      foregroundColor: Colors.white,
                       disabledBackgroundColor:
                           AppColors.primary.withValues(alpha: 0.6),
                       shape: RoundedRectangleBorder(
@@ -201,7 +201,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                             height: 22,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.black,
+                              color: Colors.white,
                             ),
                           )
                         : const Text(
@@ -298,7 +298,7 @@ class _CreatePasswordScreenState extends State<CreatePasswordScreen> {
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
-                            foregroundColor: Colors.black,
+                            foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),

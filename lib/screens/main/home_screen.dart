@@ -476,13 +476,13 @@ class _CategoriesPageState extends State<_CategoriesPage> {
                     Icon(
                       Icons.apps_rounded,
                       size: 15,
-                      color: _picked == null ? Colors.black : Colors.white70,
+                      color: _picked == null ? Colors.white : Colors.white70,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       'All Categories',
                       style: TextStyle(
-                        color: _picked == null ? Colors.black : Colors.white,
+                        color: _picked == null ? Colors.white : Colors.white,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
@@ -619,7 +619,7 @@ class _CategoriesPageState extends State<_CategoriesPage> {
                                 ),
                                 child: const Icon(
                                   Icons.check,
-                                  color: Colors.black,
+                                  color: Colors.white,
                                   size: 11,
                                 ),
                               ),
@@ -680,7 +680,7 @@ class _CategorySection extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Amber accent bar — editorial section marker.
+            // Magenta accent bar — editorial section marker.
             Container(
               width: 4,
               height: 22,
@@ -760,7 +760,7 @@ class _CategorySection extends StatelessWidget {
                                   : Container(color: theme.iconBg),
                             ),
                           ),
-                          // Amber play badge, bottom-right.
+                          // Magenta play badge, bottom-right.
                           Positioned(
                             bottom: 8,
                             right: 8,
@@ -778,7 +778,7 @@ class _CategorySection extends StatelessWidget {
                               ),
                               child: const Icon(
                                 Icons.play_arrow_rounded,
-                                color: Colors.black,
+                                color: Colors.white,
                                 size: 16,
                               ),
                             ),
@@ -865,10 +865,10 @@ class _FeaturedHero extends StatelessWidget {
               featured!.thumbnailUrl,
               fit: BoxFit.cover,
               errorBuilder: (ctx, err, st) =>
-                  Container(color: const Color(0xFF2A2117)),
+                  Container(color: const Color(0xFF2A1A47)),
             )
           else
-            Container(color: const Color(0xFF2A2117)),
+            Container(color: const Color(0xFF2A1A47)),
 
           // 2. Top gradient
           Container(
@@ -1051,7 +1051,7 @@ class _FeaturedHero extends StatelessWidget {
                   child: const Text(
                     'FEATURED',
                     style: TextStyle(
-                      color: Colors.black,
+                      color: Colors.white,
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 2,
@@ -1091,7 +1091,7 @@ class _FeaturedHero extends StatelessWidget {
                         onPressed: onTap,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.primary,
-                          foregroundColor: Colors.black,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 15),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -1109,7 +1109,7 @@ class _FeaturedHero extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w800,
-                                color: Colors.black,
+                                color: Colors.white,
                               ),
                             ),
                           ],

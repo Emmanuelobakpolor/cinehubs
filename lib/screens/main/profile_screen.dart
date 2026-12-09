@@ -292,14 +292,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       children: [
                                         Icon(
                                           Icons.edit,
-                                          color: Colors.black,
+                                          color: Colors.white,
                                           size: compact ? 14 : 16,
                                         ),
                                         SizedBox(width: compact ? 4 : 6),
                                         Text(
                                           'Edit',
                                           style: TextStyle(
-                                            color: Colors.black,
+                                            color: Colors.white,
                                             fontSize: compact ? 12 : 13,
                                             fontWeight: FontWeight.w700,
                                           ),
@@ -347,7 +347,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           ? Icons.verified
                                           : Icons.warning_amber_rounded,
                                       color: _profile!.isEmailVerified
-                                          ? Colors.black
+                                          ? Colors.white
                                           : Colors.white,
                                       size: 12,
                                     ),
@@ -358,7 +358,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           : 'Unverified',
                                       style: TextStyle(
                                         color: _profile!.isEmailVerified
-                                            ? Colors.black
+                                            ? Colors.white
                                             : Colors.white,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,

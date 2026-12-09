@@ -202,7 +202,7 @@ class CustomerSupportScreen extends StatelessWidget {
                 onPressed: () => _launchEmail(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.black,
+                  foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
@@ -213,7 +213,7 @@ class CustomerSupportScreen extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.email_rounded,
-                      color: Colors.black,
+                      color: Colors.white,
                       size: 20,
                     ),
                     const SizedBox(width: 10),

@@ -472,7 +472,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.black,
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -840,7 +840,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                                   height: 18,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: Colors.black,
+                                    color: Colors.white,
                                   ),
                                 )
                               : Icon(
@@ -857,7 +857,7 @@ class _MovieDetailScreenState extends State<MovieDetailScreen>
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
-                            foregroundColor: Colors.black,
+                            foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -1552,7 +1552,7 @@ class _RatingSheetState extends State<_RatingSheet> {
                   widget.onSubmit(_rating, _reviewController.text),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.black,
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -1690,7 +1690,7 @@ class _PaywallSheetState extends State<_PaywallSheet> {
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.diamond_outlined,
-                        color: Colors.black, size: 22),
+                        color: Colors.white, size: 22),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -1745,7 +1745,7 @@ class _PaywallSheetState extends State<_PaywallSheet> {
               onPressed: _paying ? null : _handlePayPerMovie,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.black,
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),

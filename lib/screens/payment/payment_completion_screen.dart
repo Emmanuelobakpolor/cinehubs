@@ -84,7 +84,7 @@ class _PaymentCompletionScreenState extends State<PaymentCompletionScreen> {
                   color: AppColors.primary,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check, color: Colors.black, size: 36),
+                child: const Icon(Icons.check, color: Colors.white, size: 36),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -115,7 +115,7 @@ class _PaymentCompletionScreenState extends State<PaymentCompletionScreen> {
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.black,
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),

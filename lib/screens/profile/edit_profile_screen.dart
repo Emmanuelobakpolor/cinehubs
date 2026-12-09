@@ -407,7 +407,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 onPressed: _isSaving ? null : _save,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.black,
+                  foregroundColor: Colors.white,
                   disabledBackgroundColor:
                       AppColors.primary.withValues(alpha: 0.6),
                   shape: RoundedRectangleBorder(

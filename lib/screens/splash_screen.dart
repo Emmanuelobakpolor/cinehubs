@@ -122,16 +122,16 @@ class _SplashScreenState extends State<SplashScreen>
       backgroundColor: AppColors.darkBg,
       body: Stack(
         children: [
-          // Cinematic background gradient
+          // Cinematic purple background gradient (blends with the logo)
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0xFF0D0D0D),
-                  Color(0xFF1A1A1A),
-                  Color(0xFF111111),
+                  Color(0xFF231149),
+                  Color(0xFF170F2B),
+                  Color(0xFF0E0820),
                 ],
               ),
             ),
@@ -197,77 +197,29 @@ class _SplashScreenState extends State<SplashScreen>
                           child: child,
                         );
                       },
-                      child: Image.asset(
-                        'lib/assets/3cc6fce607ac4d25744e2645eb35bcafb9dc5e19.png',
-                        width: 140,
-                        height: 140,
-                        fit: BoxFit.contain,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(44),
+                        child: Image.asset(
+                          'lib/assets/faithduke_logo.png',
+                          width: 200,
+                          height: 200,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 36),
+                const SizedBox(height: 32),
 
-                // App name + tagline
+                // Tagline
                 FadeTransition(
                   opacity: _textFade,
                   child: SlideTransition(
                     position: _textSlide,
                     child: Column(
                       children: [
-                        // FAITHDUKE wordmark — editorial two-line treatment
-                        ShaderMask(
-                          shaderCallback: (bounds) => const LinearGradient(
-                            colors: [
-                              Color(0xFFFFC46B),
-                              Color(0xFFFF9E2C),
-                              Color(0xFFE07E12),
-                            ],
-                          ).createShader(bounds),
-                          child: const Text(
-                            'FAITHDUKE',
-                            style: TextStyle(
-                              fontSize: 40,
-                              fontWeight: FontWeight.w900,
-                              color: Colors.white,
-                              letterSpacing: 6,
-                              height: 1.0,
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 6),
-
-                        // "MOVIES" sub-wordmark with flanking rules
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 34,
-                              height: 1,
-                              color: AppColors.primary.withValues(alpha: 0.5),
-                            ),
-                            const SizedBox(width: 12),
-                            const Text(
-                              'MOVIES',
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: Color(0xFFF5EEE2),
-                                letterSpacing: 9,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Container(
-                              width: 34,
-                              height: 1,
-                              color: AppColors.primary.withValues(alpha: 0.5),
-                            ),
-                          ],
-                        ),
-
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 4),
 
                         // Tagline
                         Text(

@@ -192,7 +192,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 onPressed: _isLoading ? null : _signIn,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.black,
+                  foregroundColor: Colors.white,
                   disabledBackgroundColor:
                       AppColors.primary.withValues(alpha: 0.6),
                   shape: RoundedRectangleBorder(
@@ -206,7 +206,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         height: 22,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.black,
+                          color: Colors.white,
                         ),
                       )
                     : const Text(

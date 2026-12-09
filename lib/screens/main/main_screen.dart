@@ -168,7 +168,7 @@ class _MainScreenState extends State<MainScreen> {
                                 Icon(
                                   _navItems[index]["icon"],
                                   color: isSelected
-                                      ? Colors.black
+                                      ? Colors.white
                                       : Colors.white38,
                                   size: 22,
                                 ),
@@ -177,7 +177,7 @@ class _MainScreenState extends State<MainScreen> {
                                   Text(
                                     _navItems[index]["label"],
                                     style: const TextStyle(
-                                      color: Colors.black,
+                                      color: Colors.white,
                                       fontWeight: FontWeight.w700,
                                       fontSize: 12.5,
                                       letterSpacing: 0.2,

@@ -68,17 +68,17 @@ class CinehubsApp extends StatelessWidget {
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
               seedColor: AppColors.primary,
-              surface: const Color(0xFFFBF7EF),
+              surface: const Color(0xFFF6F2FD),
             ),
-            scaffoldBackgroundColor: const Color(0xFFFBF7EF),
-            cardColor: const Color(0xFFF2EBDD),
+            scaffoldBackgroundColor: const Color(0xFFF6F2FD),
+            cardColor: const Color(0xFFEDE6FA),
             fontFamily: 'Roboto',
             appBarTheme: const AppBarTheme(
-              backgroundColor: Color(0xFFFBF7EF),
+              backgroundColor: Color(0xFFF6F2FD),
               elevation: 0,
-              iconTheme: IconThemeData(color: Color(0xFF221C14)),
+              iconTheme: IconThemeData(color: Color(0xFF1F1636)),
               titleTextStyle: TextStyle(
-                color: Color(0xFF221C14),
+                color: Color(0xFF1F1636),
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.3,
@@ -90,13 +90,13 @@ class CinehubsApp extends StatelessWidget {
             colorScheme: ColorScheme.fromSeed(
               seedColor: AppColors.primary,
               brightness: Brightness.dark,
-              surface: const Color(0xFF16130F),
+              surface: const Color(0xFF170F2B),
             ),
-            scaffoldBackgroundColor: const Color(0xFF16130F),
-            cardColor: const Color(0xFF221E18),
+            scaffoldBackgroundColor: const Color(0xFF170F2B),
+            cardColor: const Color(0xFF241640),
             fontFamily: 'Roboto',
             appBarTheme: const AppBarTheme(
-              backgroundColor: Color(0xFF16130F),
+              backgroundColor: Color(0xFF170F2B),
               elevation: 0,
               iconTheme: IconThemeData(color: Colors.white),
               titleTextStyle: TextStyle(

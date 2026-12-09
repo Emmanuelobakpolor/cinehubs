@@ -87,7 +87,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.black,
+                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -173,7 +173,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   shape: BoxShape.circle,
                 ),
                 child:
-                    const Icon(Icons.check, color: Colors.black, size: 36),
+                    const Icon(Icons.check, color: Colors.white, size: 36),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -199,7 +199,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   onPressed: _goHome,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.black,
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -463,7 +463,7 @@ class _PremiumConfirmSheet extends StatelessWidget {
               onPressed: onConfirm,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.black,
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -527,7 +527,7 @@ class _PlanCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(Icons.diamond_outlined,
-                    color: Colors.black, size: 28),
+                    color: Colors.white, size: 28),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -593,7 +593,7 @@ class _PlanCard extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.check,
-                        color: Colors.black, size: 14),
+                        color: Colors.white, size: 14),
                   ),
                   const SizedBox(width: 10),
                   Text(
@@ -622,7 +622,7 @@ class _PlanCard extends StatelessWidget {
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: Colors.black,
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
