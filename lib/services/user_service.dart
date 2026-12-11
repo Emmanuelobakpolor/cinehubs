@@ -146,6 +146,27 @@ class UserService {
     }
   }
 
+  // ── Delete Account ─────────────────────────────────────────────
+
+  /// Permanently deletes the signed-in user's own account.
+  ///
+  /// The current [password] is sent and re-verified by the server, so a
+  /// stolen access token alone cannot destroy the account. On success the
+  /// local session tokens are cleared so the app returns to a guest state.
+  static Future<void> deleteAccount({required String password}) async {
+    try {
+      await _dio.delete(
+        '/profile/delete/',
+        data: {'password': password},
+        options: await _authOptions(),
+      );
+    } on DioException catch (e) {
+      throw UserException(_parseError(e));
+    }
+    // Always clear local tokens after the server confirms deletion.
+    await StorageService.clearTokens();
+  }
+
   // ── Error Parsing ──────────────────────────────────────────────
 
   static String _parseError(DioException e) {

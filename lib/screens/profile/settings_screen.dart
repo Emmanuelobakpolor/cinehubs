@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../app_colors.dart';
 import '../../app_theme.dart';
 import '../../services/user_service.dart';
+import '../onboarding_screen.dart';
 import 'edit_profile_screen.dart';
 import 'customer_support_screen.dart';
 import 'privacy_policy_screen.dart';
@@ -64,6 +65,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
       newCtrl.dispose();
       confirmCtrl.dispose();
     });
+  }
+
+  void _showDeleteAccountDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => _DeleteAccountDialog(
+        onConfirm: (password) async {
+          try {
+            await UserService.deleteAccount(password: password);
+            return null; // success
+          } on UserException catch (e) {
+            return e.message;
+          }
+        },
+        onSuccess: () {
+          // Account is gone and local tokens are cleared — start fresh.
+          Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+            (route) => false,
+          );
+        },
+      ),
+    );
   }
 
   @override
@@ -200,6 +225,26 @@ _SettingsItem(
                theme: theme,
              ),
 
+            const SizedBox(height: 39),
+
+            // ================= DANGER ZONE =================
+
+            _SectionHeader(
+              title: 'DANGER ZONE',
+              theme: theme,
+            ),
+
+            const SizedBox(height: 14),
+
+            _SettingsItem(
+              icon: Icons.delete_forever_rounded,
+              title: 'Delete Account',
+              subtitle: 'Permanently remove your account and data',
+              onTap: _showDeleteAccountDialog,
+              theme: theme,
+              destructive: true,
+            ),
+
             const SizedBox(height: 40),
 
             Center(
@@ -263,6 +308,7 @@ class _SettingsItem extends StatelessWidget {
   final Widget? trailing;
   final VoidCallback onTap;
   final AppTheme theme;
+  final bool destructive;
 
   const _SettingsItem({
     required this.icon,
@@ -271,6 +317,7 @@ class _SettingsItem extends StatelessWidget {
     this.trailing,
     required this.onTap,
     required this.theme,
+    this.destructive = false,
   });
 
   @override
@@ -319,13 +366,14 @@ class _SettingsItem extends StatelessWidget {
                   width: 48,
 
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withAlpha(30),
+                    color: (destructive ? AppColors.errorRed : AppColors.primary)
+                        .withAlpha(30),
                     borderRadius: BorderRadius.circular(14),
                   ),
 
                   child: Icon(
                     icon,
-                    color: AppColors.primary,
+                    color: destructive ? AppColors.errorRed : AppColors.primary,
                     size: 24,
                   ),
                 ),
@@ -346,7 +394,9 @@ class _SettingsItem extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: theme.textPrimary,
+                          color: destructive
+                              ? AppColors.errorRed
+                              : theme.textPrimary,
                         ),
                       ),
 
@@ -600,6 +650,223 @@ class _PasswordField extends StatelessWidget {
           onPressed: onToggle,
         ),
       ),
+    );
+  }
+}
+
+// ── Delete Account Dialog ─────────────────────────────────────────────
+//
+// Secure, two-factor confirmation before an irreversible delete:
+//   1. The user re-enters their current password (re-verified server-side).
+//   2. The user types the word DELETE to confirm intent.
+// Both must be satisfied before the button enables.
+
+class _DeleteAccountDialog extends StatefulWidget {
+  /// Returns an error message string on failure, or null on success.
+  final Future<String?> Function(String password) onConfirm;
+  final VoidCallback onSuccess;
+
+  const _DeleteAccountDialog({
+    required this.onConfirm,
+    required this.onSuccess,
+  });
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final _passwordCtrl = TextEditingController();
+  final _confirmCtrl = TextEditingController();
+
+  static const String _confirmWord = 'DELETE';
+
+  bool _obscure = true;
+  bool _isLoading = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _passwordCtrl.addListener(_onChanged);
+    _confirmCtrl.addListener(_onChanged);
+  }
+
+  void _onChanged() => setState(() {});
+
+  @override
+  void dispose() {
+    _passwordCtrl.dispose();
+    _confirmCtrl.dispose();
+    super.dispose();
+  }
+
+  bool get _canSubmit =>
+      _passwordCtrl.text.isNotEmpty &&
+      _confirmCtrl.text.trim().toUpperCase() == _confirmWord;
+
+  Future<void> _submit() async {
+    if (!_canSubmit || _isLoading) return;
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+
+    final error = await widget.onConfirm(_passwordCtrl.text);
+
+    if (!mounted) return;
+
+    if (error == null) {
+      Navigator.pop(context);
+      widget.onSuccess();
+    } else {
+      setState(() {
+        _error = error;
+        _isLoading = false;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = AppTheme.of(context);
+
+    return AlertDialog(
+      backgroundColor: theme.card,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      title: Row(
+        children: [
+          Container(
+            height: 42,
+            width: 42,
+            decoration: BoxDecoration(
+              color: AppColors.errorRed.withAlpha(30),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.warning_amber_rounded,
+                color: AppColors.errorRed, size: 24),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Delete Account',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+                color: theme.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'This permanently deletes your account, profile, saved movies, '
+            'downloads and watch history. This action cannot be undone.',
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.5,
+              color: theme.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 18),
+          _PasswordField(
+            controller: _passwordCtrl,
+            label: 'Current Password',
+            obscure: _obscure,
+            onToggle: () => setState(() => _obscure = !_obscure),
+            theme: theme,
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _confirmCtrl,
+            style: TextStyle(color: theme.textPrimary, fontSize: 14),
+            textCapitalization: TextCapitalization.characters,
+            decoration: InputDecoration(
+              labelText: 'Type $_confirmWord to confirm',
+              labelStyle:
+                  TextStyle(color: theme.textSecondary, fontSize: 14),
+              filled: true,
+              fillColor: theme.inputBg,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide:
+                    const BorderSide(color: AppColors.errorRed, width: 1.5),
+              ),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            ),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.errorRed.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.error_outline,
+                      color: AppColors.errorRed, size: 16),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _error!,
+                      style: const TextStyle(
+                          color: AppColors.errorRed, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+      actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+      actions: [
+        TextButton(
+          onPressed: _isLoading ? null : () => Navigator.pop(context),
+          child: Text(
+            'Cancel',
+            style: TextStyle(color: theme.textSecondary),
+          ),
+        ),
+        ElevatedButton(
+          onPressed: (_canSubmit && !_isLoading) ? _submit : null,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.errorRed,
+            disabledBackgroundColor: AppColors.errorRed.withValues(alpha: 0.4),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+          child: _isLoading
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: Colors.white),
+                )
+              : const Text('Delete Forever',
+                  style: TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.w700)),
+        ),
+      ],
     );
   }
 }
